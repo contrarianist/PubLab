@@ -96,6 +96,16 @@ export interface OutroSlide extends SlideMediaFields {
   durationSec: number;
 }
 
+export interface BrandOutroConfig {
+  /** Enabled by default on all rendered reels unless explicitly set to false */
+  enabled?: boolean;
+  /** Duration of the branded end-card bumper in seconds (default: 3.4) */
+  durationSec?: number;
+  website?: string;
+  handle?: string;
+  tagline?: string;
+}
+
 export interface ReelData {
   id: string;
   book: BookMeta;
@@ -110,6 +120,8 @@ export interface ReelData {
   /** Global word-level captions synced to a single full-reel voice recording (from editable .srt) */
   globalCaptions?: CaptionWord[];
   captionStyle?: CaptionStyle;
+  /** Optional override for the automatic PubLab branded logo + contact end-card */
+  brandOutro?: BrandOutroConfig;
   hook: HookSlide;
   scenes: ContentScene[];
   outro: OutroSlide;
@@ -117,10 +129,19 @@ export interface ReelData {
   caption: string;
 }
 
+export const DEFAULT_BRAND_OUTRO_SEC = 3.4;
+
+export const getBrandOutroDurationSec = (data: ReelData): number => {
+  if (data.brandOutro?.enabled === false) return 0;
+  const sec = Number(data.brandOutro?.durationSec);
+  return Number.isFinite(sec) && sec > 0 ? sec : DEFAULT_BRAND_OUTRO_SEC;
+};
+
 export const getTotalDurationInFrames = (data: ReelData): number => {
   const totalSec =
     data.hook.durationSec +
     data.scenes.reduce((acc, s) => acc + s.durationSec, 0) +
-    data.outro.durationSec;
+    data.outro.durationSec +
+    getBrandOutroDurationSec(data);
   return Math.max(1, Math.round(totalSec * (data.fps || 30)));
 };

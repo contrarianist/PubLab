@@ -32,6 +32,7 @@
 1. `.agents/skills/OFFICIAL_SKILLS.md` — فقط از اسکیل‌ها و ابزارهای رسمی و معتبر استفاده کنید. نصب هرگونه اسکیل متفرقه/سوم‌شخص یا اسکریپت‌های ناشناس (`curl | sh`) مطلقاً ممنوع است.
 2. `.agents/skills/persian-book-reels/SKILL.md`
 3. از پوشه کتاب: `workspace/<slug>/00-meta.md`، `workspace/<slug>/glossary.md` و فایل‌های فصل انتخاب‌شده در `workspace/<slug>/chapters/`.
+4. **موشن‌گرافیک پایانی برند پاب‌لب (`PubLabBrandOutro`):** موتور `reels-engine/` به‌صورت خودکار در انتهای همه ویدیوها یک کارت پایانی متحرک ۳.۴ ثانیه‌ای شامل لوگوی برداری **PubLab**، سایت `publab.startuplab.site` و آیدی `@publab_publication` اضافه می‌کند.
 
 ### ب) ۴ حالت اجرای شفاف
 
@@ -54,7 +55,8 @@
 - کاربر محتوای صوتی را از **Google NotebookLM** تولید و وویس آن را استخراج کرده و به همراه پرامپت PubLab در چت جمینای پیوست می‌کند.
 - `docs/REEL_SCHEMA.md`، `00-meta.md`، `glossary.md` و فصل‌های انتخاب‌شده را برای املای دقیق نام‌ها و اصطلاحات بخوانید.
 - به فایل صوتی پیوست‌شده با دقت گوش دهید؛ **سناریوی جدید نسازید** بلکه `narration` هر سکانس را دقیقاً منطبق بر گفتار واقعی وویس پیوست‌شده بنویسید و `durationSec` هر سکانس را با زمان‌بندی تغییر موضوع در وویس سینک کنید.
-- برای هر سکانس یک آبجکت `visual` متنوع از ۸ ماژول ادیتوریال رنگی بسازید، فایل JSON را روی فورک `contrarianist/PubLab` ثبت، در `main` مرج و به `aref-asadi/PubLab:main` PR بزنید.
+- چون وویس NotebookLM خودش موسیقی پس‌زمینه دارد، فیلد `music` را خالی بگذارید.
+- برای هر سکانس یک آبجکت `visual` متنوع از ۸ ماژول ادیتوریال رنگی بسازید (و برای کپشن، سایت `https://publab.startuplab.site` و آیدی `@publab_publication` را درج کنید)، فایل JSON را روی فورک `contrarianist/PubLab` ثبت، در `main` مرج و به `aref-asadi/PubLab:main` PR بزنید.
 - در پایان لینک PR، نام دقیق فایل صوتی در `workspace/<slug>/content/media/<file>.mp3`، کپشن اینستاگرام و دستورات `npm run transcribe` و `npm run render -- ... --no-enhance` را تحویل دهید.
 
 ---

@@ -18,8 +18,15 @@ import '@fontsource/vazirmatn/600.css';
 import '@fontsource/vazirmatn/700.css';
 import '@fontsource/vazirmatn/800.css';
 import { KineticBackdrop, MotionGraphicStage } from '../components/MotionVisuals';
+import { PubLabBrandOutro } from '../components/PubLabBrandOutro';
 import { ViralCaptions } from '../components/ViralCaptions';
-import { CaptionStyle, ContentScene, ReelData, SlideVisual } from '../types';
+import {
+  CaptionStyle,
+  ContentScene,
+  getBrandOutroDurationSec,
+  ReelData,
+  SlideVisual,
+} from '../types';
 
 const FONT_FAMILY = "'Vazirmatn', Tahoma, sans-serif";
 
@@ -256,10 +263,12 @@ export const BookReel: React.FC<ReelData> = (data) => {
   }, [fontHandle]);
 
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
 
   const hookFrames = Math.round(data.hook.durationSec * fps);
   const outroFrames = Math.round(data.outro.durationSec * fps);
+  const brandOutroSec = getBrandOutroDurationSec(data);
+  const brandOutroFrames = Math.round(brandOutroSec * fps);
 
   let cursor = hookFrames;
   const sceneRanges = data.scenes.map((scene) => {
@@ -268,6 +277,9 @@ export const BookReel: React.FC<ReelData> = (data) => {
     cursor += duration;
     return { scene, from, duration };
   });
+
+  const contentEndFrame = cursor + outroFrames;
+  const inBrandOutro = brandOutroFrames > 0 && frame >= contentEndFrame;
 
   const allSegments = [
     { from: 0, duration: hookFrames },
@@ -311,25 +323,27 @@ export const BookReel: React.FC<ReelData> = (data) => {
         />
       ) : null}
 
-      {/* Minimal Top Book Header */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 112,
-          right: 84,
-          left: 84,
-          zIndex: 25,
-          direction: 'rtl',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          fontSize: 28,
-          fontWeight: 700,
-        }}
-      >
-        <span style={{ color: data.theme.text, opacity: 0.9 }}>{data.book.title}</span>
-        <span style={{ color: data.theme.accent }}>{data.book.chapterLabel}</span>
-      </div>
+      {/* Minimal Top Book Header (hidden during final PubLab Brand Outro) */}
+      {!inBrandOutro ? (
+        <div
+          style={{
+            position: 'absolute',
+            top: 112,
+            right: 84,
+            left: 84,
+            zIndex: 25,
+            direction: 'rtl',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            fontSize: 28,
+            fontWeight: 700,
+          }}
+        >
+          <span style={{ color: data.theme.text, opacity: 0.9 }}>{data.book.title}</span>
+          <span style={{ color: data.theme.accent }}>{data.book.chapterLabel}</span>
+        </div>
+      ) : null}
 
       {/* Hook Sequence */}
       <Sequence from={0} durationInFrames={hookFrames}>
@@ -507,56 +521,68 @@ export const BookReel: React.FC<ReelData> = (data) => {
         </SceneTransitionShell>
       </Sequence>
 
-      {/* Global synced ViralCaptions (when using a single self-recorded voice + editable .srt) */}
-      {useGlobalCaptions ? (
+      {/* Global synced ViralCaptions (hidden once Brand Outro begins) */}
+      {useGlobalCaptions && !inBrandOutro ? (
         <ViralCaptions
           captions={data.globalCaptions}
-          durationInFrames={durationInFrames}
+          durationInFrames={contentEndFrame}
           theme={data.theme}
           captionStyle={data.captionStyle}
         />
       ) : null}
 
-      {/* Sleek Bottom Segmented Progress Bar (like modern editorial reels) */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 292,
-          right: 120,
-          left: 120,
-          zIndex: 30,
-          display: 'flex',
-          gap: 10,
-          direction: 'rtl',
-        }}
-      >
-        {allSegments.map((seg, i) => {
-          const localProgress = Math.max(
-            0,
-            Math.min(1, (frame - seg.from) / Math.max(1, seg.duration))
-          );
-          return (
-            <div
-              key={i}
-              style={{
-                flex: 1,
-                height: 6,
-                borderRadius: 999,
-                backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                overflow: 'hidden',
-              }}
-            >
+      {/* Sleek Bottom Segmented Progress Bar (hidden during Brand Outro) */}
+      {!inBrandOutro ? (
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 292,
+            right: 120,
+            left: 120,
+            zIndex: 30,
+            display: 'flex',
+            gap: 10,
+            direction: 'rtl',
+          }}
+        >
+          {allSegments.map((seg, i) => {
+            const localProgress = Math.max(
+              0,
+              Math.min(1, (frame - seg.from) / Math.max(1, seg.duration))
+            );
+            return (
               <div
+                key={i}
                 style={{
-                  width: `${localProgress * 100}%`,
-                  height: '100%',
-                  backgroundColor: data.theme.accent,
+                  flex: 1,
+                  height: 6,
+                  borderRadius: 999,
+                  backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                  overflow: 'hidden',
                 }}
-              />
-            </div>
-          );
-        })}
-      </div>
+              >
+                <div
+                  style={{
+                    width: `${localProgress * 100}%`,
+                    height: '100%',
+                    backgroundColor: data.theme.accent,
+                  }}
+                />
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
+
+      {/* Automatic PubLab Branded End-Card Motion Graphic (Logo + Website + Telegram/Instagram) */}
+      {brandOutroFrames > 0 ? (
+        <Sequence from={contentEndFrame} durationInFrames={brandOutroFrames}>
+          <PubLabBrandOutro
+            durationInFrames={brandOutroFrames}
+            config={data.brandOutro}
+          />
+        </Sequence>
+      ) : null}
     </AbsoluteFill>
   );
 };
