@@ -1,0 +1,106 @@
+{
+  "id": "zero-to-one-ch01-the-challenge-of-the-future",
+  "book": {
+    "title": "صفر به یک",
+    "author": "پیتر تیل، بلیک مسترز",
+    "chapterLabel": "فصل ۱",
+    "chapterTitle": "چالش آینده"
+  },
+  "theme": {
+    "background": "#0B1120",
+    "surface": "#162033",
+    "accent": "#F59E0B",
+    "text": "#F8FAFC",
+    "muted": "#CBD5E1"
+  },
+  "fps": 30,
+  "audio": "ch01-voice.mp3",
+  "musicVolume": 0.12,
+  "captionStyle": {
+    "wordsPerLine": 4,
+    "highlightBg": "#F59E0B",
+    "highlightText": "#0B1120"
+  },
+  "hook": {
+    "headline": "یک سؤال ساده که نوابغ را هم ساکت می‌کند",
+    "subheadline": "پرسش خلاف جریان پیتر تیل در اتاق مصاحبه",
+    "durationSec": 6,
+    "media": "ch01-hook.png",
+    "mediaType": "image",
+    "mediaPrompt": "Cinematic dark editorial photograph of a lone thinker sitting across a sleek minimalist glass interview table in a dimly lit modern room, dramatic golden amber key light cutting through deep midnight navy shadows, shallow depth of field, moody atmospheric film grain, 9:16 vertical, no text",
+    "narration": "تصور کن روبه‌روی پیتر تیل نشسته‌ای و ناگهان می‌پرسد: چه حقیقت مهمی هست که تقریباً هیچ‌کس درباره‌اش با تو هم‌عقیده نیست؟"
+  },
+  "scenes": [
+    {
+      "type": "insight",
+      "tag": "شجاعتِ خلاف جریان",
+      "title": "چرا شجاعت از نبوغ کمیاب‌تر است؟",
+      "body": "پاسخ‌دادن به پرسش خلاف جریان از نظر فکری و روانی دشوار است؛ باید حقیقتی بگویی که محبوب نیست.",
+      "highlight": "بیشتر مردم به X باور دارند، اما حقیقت عکس آن است.",
+      "durationSec": 9.5,
+      "media": "ch01-scene-01.png",
+      "mediaType": "image",
+      "mediaPrompt": "Cinematic dark editorial photograph of a single lone person standing still in a warm golden spotlight while a motion-blurred crowd walks in the opposite direction through a dark minimalist architectural corridor, deep midnight navy shadows, high contrast atmospheric film grain, 9:16 vertical, no text",
+      "narration": "سکوت اتاق را پر می‌کند؛ چون مدرسه فقط چیزهایی را یاد می‌دهد که همه قبول دارند. اما برای دیدن آینده، شجاعت حتی از نبوغ هم کمیاب‌تر است."
+    },
+    {
+      "type": "insight",
+      "tag": "یک به n در برابر صفر به یک",
+      "title": "ماشین تحریر بسازیم یا واژه‌پرداز؟",
+      "body": "پیشرفت افقی (گسترشی) یعنی تکرار مدل‌های آزموده‌شده؛ پیشرفت عمودی (تعمقی) یعنی خلق فناوری تازه.",
+      "highlight": "جهانی‌سازی تکرار است؛ فناوری خلق کردن.",
+      "durationSec": 10,
+      "media": "ch01-scene-02.png",
+      "mediaType": "image",
+      "mediaPrompt": "Cinematic dark editorial still life photograph contrasting rows of identical dark vintage mechanical typewriters receding into deep midnight navy shadows with a single glowing golden vertical light beam rising from one sleek modern glass desk, dramatic chiaroscuro lighting, atmospheric film grain, 9:16 vertical, no text",
+      "narration": "اگر از یک ماشین تحریر صد تا بسازی، فقط پیشرفت افقی داشته‌ای. اما اگر از همان ماشین تحریر، یک واژه‌پرداز خلق کنی، از صفر به یک رفته‌ای."
+    },
+    {
+      "type": "insight",
+      "tag": "دام جهانی‌سازی",
+      "title": "تکرار گذشته دنیا را نجات نمی‌دهد",
+      "body": "در دنیایی با منابع محدود، جهانی‌سازی بدون فناوری تازه به‌جای ثروت، فاجعه زیست‌محیطی می‌سازد.",
+      "highlight": "جهانی‌سازی بدون فناوری تازه ناپایدار است.",
+      "durationSec": 9.5,
+      "media": "ch01-scene-03.png",
+      "mediaType": "image",
+      "mediaPrompt": "Cinematic dark editorial aerial photograph of dense sprawling industrial smokestacks under dark midnight navy storm clouds, pierced by a single radiant golden clean-energy beacon glowing on the distant horizon, moody dramatic atmosphere, film grain, 9:16 vertical, no text",
+      "narration": "همه تصور می‌کنند جهانی‌سازی آینده را می‌سازد. اما اگر میلیاردها نفر فقط با روش‌های قدیمی مصرف کنند، زمین با منابع محدودش به‌جای ثروت، به سمت ویرانی می‌رود."
+    },
+    {
+      "type": "quote",
+      "tag": "توهم پیشرفت خودکار",
+      "title": "گوشی‌های هوشمند حواسمان را از دنیای قدیمی اطرافمان پرت کرده‌اند.",
+      "body": "پدران ما منتظر تعطیلات روی ماه بودند، اما پیشرفت بدون تلاش و فناوری تازه خودکار رخ نمی‌دهد.",
+      "highlight": "آینده خودبه‌خود بهتر نمی‌شود؛ باید آن را ساخت.",
+      "durationSec": 9.5,
+      "media": "ch01-scene-04.png",
+      "mediaType": "image",
+      "mediaPrompt": "Cinematic dark editorial photograph of a lone commuter looking down at a softly glowing smartphone screen on an old weathered vintage train platform at night while a faint distant crescent moon hangs in the vast deep midnight navy sky above, warm golden amber rim lighting, film grain, 9:16 vertical, no text",
+      "narration": "پدران ما در دهه شصت منتظر تعطیلات روی ماه بودند. اما امروز گوشی‌های هوشمند حواسمان را پرت کرده‌اند تا نبینیم دنیای اطرافمان چقدر قدیمی مانده است."
+    },
+    {
+      "type": "insight",
+      "tag": "تفکر استارتاپی",
+      "title": "چرا آینده را تیم‌های کوچک می‌سازند؟",
+      "body": "سازمان‌های بزرگ در بوروکراسی گیر می‌کنند و یک نفر تنها صنعت نمی‌سازد؛ استارتاپ فضای تفکر تازه است.",
+      "highlight": "استارتاپ یعنی کوچک ماندن برای تفکر تازه.",
+      "durationSec": 9.5,
+      "media": "ch01-scene-05.png",
+      "mediaType": "image",
+      "mediaPrompt": "Cinematic dark editorial photograph of four focused young founders gathered around a warmly lit architectural blueprint table in a small shadowy workshop overlooking a vast deep midnight navy city skyline at night, warm golden desk lamp lighting, film grain, 9:16 vertical, no text",
+      "narration": "پس آینده را چه کسی می‌سازد؟ نه غول‌های بوروکراتیک و نه یک نابغه تنها؛ بلکه یک استارتاپ کوچک با مأموریت مشترک که هنوز فضای تفکر تازه دارد."
+    }
+  ],
+  "outro": {
+    "headline": "حقیقت خلاف جریان تو چیست؟",
+    "cta": "در کامنت بنویس و برای فصل بعدی ذخیره کن",
+    "durationSec": 6,
+    "media": "ch01-outro.png",
+    "mediaType": "image",
+    "mediaPrompt": "Cinematic dark editorial minimalist close-up photograph of a solitary vintage brass compass illuminated by a warm golden dawn ray resting on a dark midnight navy slate stone ledge facing an open starry horizon, serene high-contrast lighting, atmospheric film grain, 9:16 vertical, no text",
+    "narration": "حالا نوبت توست: چه حقیقت مهمی هست که بیشتر مردم قبولش ندارند؟ در کامنت بنویس و برای فصل دوم ذخیره کن."
+  },
+  "narration": "تصور کن روبه‌روی پیتر تیل نشسته‌ای و ناگهان می‌پرسد: چه حقیقت مهمی هست که تقریباً هیچ‌کس درباره‌اش با تو هم‌عقیده نیست؟ سکوت اتاق را پر می‌کند؛ چون مدرسه فقط چیزهایی را یاد می‌دهد که همه قبول دارند. اما برای دیدن آینده، شجاعت حتی از نبوغ هم کمیاب‌تر است. اگر از یک ماشین تحریر صد تا بسازی، فقط پیشرفت افقی داشته‌ای. اما اگر از همان ماشین تحریر، یک واژه‌پرداز خلق کنی، از صفر به یک رفته‌ای. همه تصور می‌کنند جهانی‌سازی آینده را می‌سازد. اما اگر میلیاردها نفر فقط با روش‌های قدیمی مصرف کنند، زمین با منابع محدودش به‌جای ثروت، به سمت ویرانی می‌رود. پدران ما در دهه شصت منتظر تعطیلات روی ماه بودند. اما امروز گوشی‌های هوشمند حواسمان را پرت کرده‌اند تا نبینیم دنیای اطرافمان چقدر قدیمی مانده است. پس آینده را چه کسی می‌سازد؟ نه غول‌های بوروکراتیک و نه یک نابغه تنها؛ بلکه یک استارتاپ کوچک با مأموریت مشترک که هنوز فضای تفکر تازه دارد. حالا نوبت توست: چه حقیقت مهمی هست که بیشتر مردم قبولش ندارند؟ در کامنت بنویس و برای فصل دوم ذخیره کن.",
+  "caption": "یک سؤال ساده که پیتر تیل در هر مصاحبه استخدامی می‌پرسد، اما تقریباً همه در برابرش سکوت می‌کنند...\n\nدر فصل اول کتاب «صفر به یک» (چالش آینده)، پیتر تیل و بلیک مسترز نشان می‌دهند که چرا کپی‌کردن مدل‌های موجود (پیشرفت افقی یا ۱ به n) آینده را نمی‌سازد و تنها راه نجات در دنیایی با منابع محدود، خلق فناوری تازه (پیشرفت عمودی یا صفر به یک) از دل استارتاپ‌های کوچک و جسور است.\n\nپاسخ تو به پرسش خلاف جریان پیتر تیل چیست؟ در کامنت بنویس!\n\n#صفر_به_یک #پیتر_تیل #استارتاپ #فناوری #کارآفرینی #خلاف_جریان #خلاصه_کتاب #کتابخوانی #پاب‌لب"
+}
