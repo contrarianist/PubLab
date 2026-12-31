@@ -647,9 +647,8 @@ export const ContentPromptStudio: React.FC = () => {
 
                 {agentMode === 'notebooklm-voice-local' ? (
                   <div className="cps-muted">
-                    جریان کار NotebookLM: وویس را از ویدیوی خروجی با{' '}
-                    <code dir="ltr">python reels-engine/scripts/extract_audio.py video.mp4</code>{' '}
-                    جدا کنید ← فایل صوتی را همراه همین پرامپت در چت جمینای بفرستید ← فایل صوتی را در{' '}
+                    جریان کار NotebookLM: وویس را از ویدیوی خروجی جدا کنید ← فایل صوتی را همراه همین
+                    پرامپت در چت جمینای بفرستید ← فایل صوتی را در{' '}
                     <code dir="ltr">workspace/{selectedBook || '<book>'}/content/media/</code>{' '}
                     بگذارید ← <code>npm run transcribe</code> و{' '}
                     <code>npm run render -- ... --no-enhance</code>.
