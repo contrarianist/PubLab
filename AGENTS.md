@@ -34,12 +34,12 @@
 3. از پوشه کتاب: `workspace/<slug>/00-meta.md`، `workspace/<slug>/glossary.md` و فایل‌های فصل انتخاب‌شده در `workspace/<slug>/chapters/`.
 4. **موشن‌گرافیک پایانی برند پاب‌لب (`PubLabBrandOutro`):** موتور `reels-engine/` به‌صورت خودکار در انتهای همه ویدیوها یک کارت پایانی متحرک ۳.۴ ثانیه‌ای شامل لوگوی برداری **PubLab**، سایت `publab.startuplab.site` و آیدی `@publab_publication` اضافه می‌کند.
 
-### ب) ۴ حالت اجرای شفاف
+### ب) ۵ حالت اجرای شفاف
 
 #### حالت ۱ (پیشنهادی): ضبط با صدای کاربر + زیرنویس قابل ویرایش + موشن‌گرافیک لوکال
 - `docs/REEL_SCHEMA.md` را بخوانید.
 - متن `narration` را به **فارسی گفتاری، صمیمی و طبیعی (محاوره‌ایِ شیک)** بنویسید تا خواندن آن با صدای کاربر زنده و جذاب باشد.
-- فایل JSON موشن‌گرافیک رنگی (`dot-matrix`، `grid-multiply`، `kinetic-stat`، `versus-split`، `concept-diagram`، `quote-spotlight`، `key-points`، `kinetic-headline`) را در `workspace/<slug>/content/<slug>.json` روی فورک `contrarianist/PubLab` ثبت، در `main` فورک مرج و به `aref-asadi/PubLab:main` PR بزنید.
+- فایل JSON موشن‌گرافیک رنگی (مطابق ماژول‌های `docs/REEL_SCHEMA.md`) را در `workspace/<slug>/content/<slug>.json` روی فورک `contrarianist/PubLab` ثبت، در `main` فورک مرج و به `aref-asadi/PubLab:main` PR بزنید.
 - در پایان، **متن کامل و بخش‌بندی‌شده برای ضبط با صدای کاربر**، لینک PR و دستورات `npm run transcribe` (ساخت `.srt` قابل ویرایش) و `npm run render` (بهبود استودیویی صدا + رندر کم‌حجم MP4) را تحویل دهید.
 
 #### حالت ۲: چت جمینای + GitHub MCP (تولید JSON ← رندر لوکال)
@@ -56,8 +56,15 @@
 - `docs/REEL_SCHEMA.md`، `00-meta.md`، `glossary.md` و فصل‌های انتخاب‌شده را برای املای دقیق نام‌ها و اصطلاحات بخوانید.
 - به فایل صوتی پیوست‌شده با دقت گوش دهید؛ **سناریوی جدید نسازید** بلکه `narration` هر سکانس را دقیقاً منطبق بر گفتار واقعی وویس پیوست‌شده بنویسید و `durationSec` هر سکانس را با زمان‌بندی تغییر موضوع در وویس سینک کنید.
 - چون وویس NotebookLM خودش موسیقی پس‌زمینه دارد، فیلد `music` را خالی بگذارید.
-- برای هر سکانس یک آبجکت `visual` متنوع از ۸ ماژول ادیتوریال رنگی بسازید (و برای کپشن، سایت `https://publab.startuplab.site` و آیدی `@publab_publication` را درج کنید)، فایل JSON را روی فورک `contrarianist/PubLab` ثبت، در `main` مرج و به `aref-asadi/PubLab:main` PR بزنید.
+- برای هر سکانس یک آبجکت `visual` متنوع از ماژول‌های `docs/REEL_SCHEMA.md` بسازید (و برای کپشن، سایت `https://publab.startuplab.site` و آیدی `@publab_publication` را درج کنید)، فایل JSON را روی فورک `contrarianist/PubLab` ثبت، در `main` فورک مرج و به `aref-asadi/PubLab:main` PR بزنید.
 - در پایان لینک PR، نام دقیق فایل صوتی در `workspace/<slug>/content/media/<file>.mp3`، کپشن اینستاگرام و دستورات `npm run transcribe` و `npm run render -- ... --no-enhance` را تحویل دهید.
+
+#### حالت ۵: وویس آماده NotebookLM ← Gemini Task و ChatGPT / Codex (موشن‌گرافیک با اسکیل‌ها + کارت پایانی پاب‌لب ← دانلود مستقیم MP4)
+- کاربر فایل صوتی استخراج‌شده از **Google NotebookLM** را به همراه پرامپت در **Gemini Task** یا **ChatGPT / Codex** پیوست می‌کند و هیچ کار لوکالی انجام نمی‌دهد.
+- **سیاست امنیتی خط قرمز (`.agents/skills/OFFICIAL_SKILLS.md`):** فقط از اسکیل‌ها و پکیج‌های رسمی و تاییدشده (`remotion-dev/skills` و `.agents/skills/persian-book-reels/SKILL.md`) استفاده کنید؛ نصب هرگونه اسکیل متفرقه/سوم‌شخص یا اسکریپت ناشناس مطلقاً ممنوع است.
+- به فایل صوتی پیوست‌شده با دقت گوش دهید؛ **سناریوی جدید نسازید، TTS نزنید و موسیقی پس‌زمینه اضافه نکنید** (کیفیت اصلی وویس NotebookLM را حفظ کنید).
+- با استفاده از اسکیل‌های رسمی و `reels-engine/` (یا Remotion استاندارد)، موشن‌گرافیک ادیتوریال رنگی ۹:۱۶ + زیرنویس وایرال فارسی سینک‌شده با گفتار واقعی وویس تولید کنید و **موشن‌گرافیک پایانی برند پاب‌لب** (`reels-engine/src/components/PubLabBrandOutro.tsx`: لوگوی PubLab، `publab.startuplab.site` و `@publab_publication`) را دقیقاً در انتهای ویدیو قرار دهید.
+- کل رندر `.mp4` (کم‌حجم و شفاف مناسب اینستاگرام) را در فضای ابری انجام دهید؛ فقط فایل سناریو/JSON سبک را روی فورک `contrarianist/PubLab` مرج و به `aref-asadi/PubLab:main` PR بزنید (هرگز `.mp4` یا فایل صوتی باینری را کامیت نکنید) و **فایل `.mp4` نهایی را مستقیم برای دانلود تحویل دهید** همراه با لینک PR و کپشن اینستاگرام.
 
 ---
 

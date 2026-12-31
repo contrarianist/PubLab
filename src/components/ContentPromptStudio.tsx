@@ -236,6 +236,9 @@ export const ContentPromptStudio: React.FC = () => {
     );
   };
 
+  const isNotebookLmMode =
+    agentMode === 'notebooklm-voice-local' || agentMode === 'notebooklm-voice-cloud';
+
   const generatedPrompt = useMemo(() => {
     if (!selectedBook || selectedChapters.length === 0) return '';
     return buildContentProductionPrompt({
@@ -323,8 +326,8 @@ export const ContentPromptStudio: React.FC = () => {
                 <div>
                   <h2>استودیوی پرامپت تولید محتوا (PubLab)</h2>
                   <p>
-                    فصل‌های دلخواه را انتخاب کنید و بین ۴ حالت اجرا (صدای خودم، وویس NotebookLM،
-                    چت جمینای یا کلاد MP4) پرامپت دقیق بگیرید.
+                    فصل‌های دلخواه را انتخاب کنید و بین ۵ حالت اجرا (صدای خودم، چت جمینای، کلاد MP4،
+                    وویس NotebookLM لوکال یا NotebookLM کلاد) پرامپت دقیق بگیرید.
                   </p>
                 </div>
               </div>
@@ -520,7 +523,7 @@ export const ContentPromptStudio: React.FC = () => {
                     <span>۳. حالت اجرا و سبک ریلز (زمان‌بندی هوشمند)</span>
                   </div>
                   <div className="cps-field">
-                    <label>حالت اجرا (۴ مدل)</label>
+                    <label>حالت اجرا (۵ مدل)</label>
                     <select
                       value={agentMode}
                       onChange={(e) => setAgentMode(e.target.value as ContentAgentMode)}
@@ -528,14 +531,17 @@ export const ContentPromptStudio: React.FC = () => {
                       <option value="self-voice-local">
                         ۱. ضبط با صدای خودم + زیرنویس قابل ویرایش + موشن‌گرافیک لوکال (پیشنهادی)
                       </option>
-                      <option value="notebooklm-voice-local">
-                        ۲. وویس آماده NotebookLM ← ساخت JSON موشن‌گرافیک در چت جمینای ← رندر لوکال
-                      </option>
                       <option value="local-json">
-                        ۳. چت جمینای + MCP (تولید JSON ← رندر لوکال)
+                        ۲. چت جمینای + MCP (تولید JSON ← رندر لوکال)
                       </option>
                       <option value="cloud-autonomous">
-                        ۴. Gemini Task / GPT & Codex (رندر کلاد ← دانلود مستقیم MP4)
+                        ۳. Gemini Task / GPT & Codex (تولید و رندر کامل در کلاد ← دانلود MP4)
+                      </option>
+                      <option value="notebooklm-voice-local">
+                        ۴. وویس آماده NotebookLM ← ساخت JSON موشن‌گرافیک در چت جمینای ← رندر لوکال
+                      </option>
+                      <option value="notebooklm-voice-cloud">
+                        ۵. وویس آماده NotebookLM ← Gemini Task / GPT (موشن‌گرافیک با اسکیل‌ها + کارت پاب‌لب ← دانلود MP4)
                       </option>
                     </select>
                   </div>
@@ -567,7 +573,7 @@ export const ContentPromptStudio: React.FC = () => {
                     </div>
                   </div>
 
-                  {selectedChapters.length > 1 && agentMode !== 'notebooklm-voice-local' && (
+                  {selectedChapters.length > 1 && !isNotebookLmMode && (
                     <div className="cps-field">
                       <label>نحوه خروجی برای فصل‌های چندتایی</label>
                       <select
@@ -645,10 +651,17 @@ export const ContentPromptStudio: React.FC = () => {
                   }
                 />
 
-                {agentMode === 'notebooklm-voice-local' ? (
+                {agentMode === 'notebooklm-voice-cloud' ? (
                   <div className="cps-muted">
-                    جریان کار NotebookLM: وویس را از ویدیوی خروجی جدا کنید ← فایل صوتی را همراه همین
-                    پرامپت در چت جمینای بفرستید ← فایل صوتی را در{' '}
+                    جریان کار کلاد NotebookLM: وویس استخراج‌شده را همراه همین پرامپت به{' '}
+                    <strong>Gemini Task</strong> یا <strong>ChatGPT / Codex</strong> بدهید؛ ایجنت
+                    با اسکیل‌های رسمی تاییدشده موشن‌گرافیک و کارت پایانی برند پاب‌لب را می‌سازد و
+                    فایل <code>.mp4</code> نهایی را مستقیم برای دانلود تحویل می‌دهد.
+                  </div>
+                ) : agentMode === 'notebooklm-voice-local' ? (
+                  <div className="cps-muted">
+                    جریان کار لوکال NotebookLM: وویس را از ویدیوی خروجی جدا کنید ← فایل صوتی را
+                    همراه همین پرامپت در چت جمینای بفرستید ← فایل صوتی را در{' '}
                     <code dir="ltr">workspace/{selectedBook || '<book>'}/content/media/</code>{' '}
                     بگذارید ← <code>npm run transcribe</code> و{' '}
                     <code>npm run render -- ... --no-enhance</code>.

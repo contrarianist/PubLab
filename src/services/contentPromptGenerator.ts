@@ -1,8 +1,9 @@
 export type ContentAgentMode =
   | 'self-voice-local'
-  | 'notebooklm-voice-local'
   | 'local-json'
-  | 'cloud-autonomous';
+  | 'cloud-autonomous'
+  | 'notebooklm-voice-local'
+  | 'notebooklm-voice-cloud';
 export type ContentVisualMode = 'motion-graphics' | 'native-video' | 'editorial-svg';
 export type ContentTone = 'analytical' | 'contrarian' | 'storytelling';
 export type ContentBatchMode = 'combined' | 'per-chapter';
@@ -29,7 +30,7 @@ const TONE_LABELS: Record<ContentTone, string> = {
 
 const VISUAL_INSTRUCTIONS_LOCAL: Record<ContentVisualMode, string> = {
   'motion-graphics':
-    'موشن‌گرافیک ادیتوریال و رنگی در Remotion (الهام‌گرفته از سبک مینیمالِ داده‌محور بدون کادرهای شلوغ و بدون عکس AI): برای هر سکانس (`hook`، هر `scene` و `outro`) آبجکت `visual` را متنوع با ۸ ماژول موتور پر کن (`dot-matrix`, `grid-multiply`, `kinetic-stat`, `versus-split`, `concept-diagram`, `quote-spotlight`, `key-points`, `kinetic-headline`) و یک پالت رنگی شیک و مناسب معرفی کتاب (پس‌زمینه تیره + دو رنگ مکمل زنده، نه سیاه‌وسفید) در `theme` انتخاب کن.',
+    'موشن‌گرافیک ادیتوریال و رنگی در Remotion (الهام‌گرفته از سبک مینیمالِ داده‌محور بدون کادرهای شلوغ و بدون عکس AI): برای هر سکانس (`hook`، هر `scene` و `outro`) آبجکت `visual` را متنوع با ماژول‌های بصری موتور مطابق `docs/REEL_SCHEMA.md` پر کن و یک پالت رنگی شیک و مناسب معرفی کتاب (پس‌زمینه تیره + دو رنگ مکمل زنده، نه سیاه‌وسفید) در `theme` انتخاب کن.',
   'native-video':
     'در کنار آبجکت `visual`، برای هر سکانس `mediaType: "video"` و `mediaPrompt` دقیق (۵ تا ۱۰ ثانیه، ۹:۱۶، بدون متن) بنویس.',
   'editorial-svg':
@@ -38,7 +39,7 @@ const VISUAL_INSTRUCTIONS_LOCAL: Record<ContentVisualMode, string> = {
 
 const VISUAL_INSTRUCTIONS_CLOUD: Record<ContentVisualMode, string> = {
   'motion-graphics':
-    'موشن‌گرافیک ادیتوریال، مینیمال و رنگی (الهام‌گرفته از ویدیوهای داده‌محور وایرال با نقاط/گریدهای متحرک، نمودارهای زنده و تایپوگرافی تمیز فارسی — بدون کادرهای شلوغ، بدون سیاه‌وسفید خشک و بدون عکس‌های کلیشه‌ای AI Slop).',
+    'موشن‌گرافیک ادیتوریال، مینیمال و رنگی (الهام‌گرفته از ویدیوهای داده‌محور وایرال با نمودارهای زنده، صحنه‌های برداری متحرک و تایپوگرافی تمیز فارسی — بدون کادرهای شلوغ، بدون سیاه‌وسفید خشک و بدون عکس‌های کلیشه‌ای AI Slop).',
   'native-video':
     'ترکیب موشن‌گرافیک ادیتوریال رنگی با کلیپ‌های ویدیویی کوتاه و باکیفیت (۹:۱۶، بدون متن اضافه داخل تصویر).',
   'editorial-svg':
@@ -64,6 +65,43 @@ export function buildContentProductionPrompt(opts: ContentPromptOptions): string
   const notesBlock = opts.extraNotes.trim()
     ? `\n### یادداشت و خواسته‌های اختصاصی کاربر\n${opts.extraNotes.trim()}\n`
     : '';
+
+  if (opts.agentMode === 'notebooklm-voice-cloud') {
+    return [
+      `لطفاً ابتدا فایل‌های زیر را در مخزن \`${opts.forkRepo}\` بخوان و کاملاً طبق اصول محتوایی، واژه‌نامه و سیاست امنیتی آن‌ها عمل کن:`,
+      `- \`AGENTS.md\` (بخش ۲ — حالت ۵: وویس آماده NotebookLM ← ساخت موشن‌گرافیک و رندر کامل در کلاد)`,
+      `- \`.agents/skills/OFFICIAL_SKILLS.md\` (**سیاست امنیتی خط قرمز:** فقط از اسکیل‌ها و پکیج‌های رسمی و معتبر مثل \`remotion-dev/skills\` و اسکیل داخلی استفاده کن؛ مطلقاً هیچ اسکیل سوم‌شخص/متفرقه یا اسکریپت ناشناس \`curl | sh\` نصب نکن)`,
+      `- \`.agents/skills/persian-book-reels/SKILL.md\``,
+      `- \`docs/REEL_SCHEMA.md\``,
+      '',
+      `### پروژه، فصل‌ها و فایل صوتی پیوست‌شده (NotebookLM)`,
+      `- کتاب / پروژه: **${opts.bookTitle}** (\`workspace/${opts.bookSlug}/\`)`,
+      `- فایل‌های مرجع اجباری برای املای دقیق نام‌ها، نقل‌قول‌ها و اصطلاحات: \`workspace/${opts.bookSlug}/00-meta.md\` و (در صورت وجود) \`workspace/${opts.bookSlug}/glossary.md\``,
+      `- فصل‌های مرتبط با این وویس:`,
+      chapterLines,
+      `- **منبع اصلی صدا و سناریو:** فایل صوتی پیوست‌شده در همین گفتگو که از خروجی **Google NotebookLM** استخراج شده است.`,
+      '',
+      `### مشخصات ساخت موشن‌گرافیک و رندر کلاد از روی وویس NotebookLM`,
+      `- به فایل صوتی پیوست‌شده با دقت کامل گوش بده؛ **سناریوی جدید نساز، گویندگی مصنوعی (TTS) تولید نکن و موسیقی پس‌زمینه اضافه نکن** (وویس NotebookLM خودش نریشن و موزیک میکس‌شده دارد؛ کیفیت اصلی آن را بدون فیلتر تخریب‌کننده حفظ کن).`,
+      `- فایل صوتی را بر اساس تغییر موضوع و ریتم طبیعی گفتار به \`hook\`، تعدادی \`scenes\` و \`outro\` تقسیم کن تا تغییر هر صحنه موشن‌گرافیک دقیقاً روی ضرب صدا بنشیند.`,
+      `- **موشن‌گرافیک با اسکیل‌های رسمی:** با تکیه بر اسکیل‌های رسمی تاییدشده (\`remotion-dev/skills\` و \`.agents/skills/persian-book-reels/SKILL.md\`) و موتور \`reels-engine/\` (یا کامپوزیشن Remotion تمیز و استاندارد)، یک ویدیوی عمودی ۹:۱۶ (\`1080×1920\`، \`30fps\`) با موشن‌گرافیک ادیتوریال و بصری‌محور بساز: ${VISUAL_INSTRUCTIONS_CLOUD[opts.visualMode]} (لحن تیترها: ${TONE_LABELS[opts.tone]}؛ پیشنهاد برند: پالت تیره با رنگ تاکیدی سبز زمردی \`#00C882\`).`,
+      `- ${captionLine} — متن زیرنویس را دقیقاً منطبق بر گفتار واقعی وویس پیوست‌شده با رسم‌الخط تمیز فارسی، نیم‌فاصله و وفاداری کامل به \`glossary.md\` زمان‌بندی و سینک کن.`,
+      `- **موشن‌گرافیک پایانی برند پاب‌لب (الزامی):** بلافاصله پس از پایان وویس و زیرنویس، موشن‌گرافیک پایانی برند **PubLab** (شامل لوگوی برداری متحرک کتاب باز + \`Pub\` + حروف سبز زمردی \`#00BD74\` واژه \`LAB\` با ارلن آزمایشگاهی داخل حرف \`A\`، تگ‌لاین «نسخه کامل کتاب را در پاب‌لب بخوانید»، وب‌سایت \`publab.startuplab.site\` و آیدی تلگرام و اینستاگرام \`@publab_publication\`) باید در انتهای ویدیو نمایش داده شود. اگر با \`reels-engine/\` رندر می‌گیری، کامپوننت \`reels-engine/src/components/PubLabBrandOutro.tsx\` این کار را به‌صورت خودکار انجام می‌دهد؛ در غیر این صورت دقیقاً همان کامپوننت را در انتهای ویدیو قرار بده.`,
+      `- یک کپشن جذاب اینستاگرامی همراه با آدرس سایت (\`https://publab.startuplab.site\`)، آیدی تلگرام و اینستاگرام (\`@publab_publication\`) و هشتگ‌های مرتبط فارسی آماده کن.`,
+      notesBlock,
+      `### پروتکل رندر کلاد، گیت و تحویل نهایی`,
+      `- کل مراحل ساخت و رندر ویدیوی نهایی کم‌حجم و شفاف (H.264 / yuv420p / CRF 24 مناسب اینستاگرام) را **خودت در فضای ابری و خط فرمان** انجام بده؛ هیچ کار لوکالی روی سیستم من نگذار.`,
+      `- فقط فایل سناریو/JSON سبک (مثلاً \`workspace/${opts.bookSlug}/content/<file>.json\` — **هرگز** فایل سنگین \`.mp4\` یا فایل صوتی باینری را در گیت کامیت نکن) را روی یک برنچ در فورک \`${opts.forkRepo}\` ثبت، در \`main\` فورک مرج کن و به \`${opts.upstreamRepo}:main\` Pull Request بزن.`,
+      `- در پایان این ۳ مورد را مستقیم تحویل بده:`,
+      `  1. **فایل ویدیوی نهایی \`.mp4\` آماده دانلود** (با صدای اصلی NotebookLM، زیرنویس وایرال سینک‌شده و موشن‌گرافیک پایانی برند پاب‌لب).`,
+      `  2. **لینک PR** در گیت‌هاب.`,
+      `  3. **کپشن نهایی اینستاگرام** همراه با لینک سایت، آیدی و هشتگ‌ها.`,
+    ]
+      .filter((line) => line !== undefined)
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
 
   if (opts.agentMode === 'notebooklm-voice-local') {
     return [
