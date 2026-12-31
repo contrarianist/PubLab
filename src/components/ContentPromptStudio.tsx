@@ -323,8 +323,8 @@ export const ContentPromptStudio: React.FC = () => {
                 <div>
                   <h2>استودیوی پرامپت تولید محتوا (PubLab)</h2>
                   <p>
-                    فصل‌های دلخواه را انتخاب کنید؛ مدت‌زمان هوشمندانه توسط مدل تنظیم می‌شود و با انتخاب
-                    چند فصل به‌صورت پیش‌فرض یک ویدیوی یکپارچه تولید می‌گردد.
+                    فصل‌های دلخواه را انتخاب کنید و بین ۴ حالت اجرا (صدای خودم، وویس NotebookLM،
+                    چت جمینای یا کلاد MP4) پرامپت دقیق بگیرید.
                   </p>
                 </div>
               </div>
@@ -520,19 +520,22 @@ export const ContentPromptStudio: React.FC = () => {
                     <span>۳. حالت اجرا و سبک ریلز (زمان‌بندی هوشمند)</span>
                   </div>
                   <div className="cps-field">
-                    <label>حالت اجرا (۳ مدل)</label>
+                    <label>حالت اجرا (۴ مدل)</label>
                     <select
                       value={agentMode}
                       onChange={(e) => setAgentMode(e.target.value as ContentAgentMode)}
                     >
                       <option value="self-voice-local">
-                        ضبط با صدای خودم + زیرنویس قابل ویرایش + موشن‌گرافیک لوکال (پیشنهادی)
+                        ۱. ضبط با صدای خودم + زیرنویس قابل ویرایش + موشن‌گرافیک لوکال (پیشنهادی)
+                      </option>
+                      <option value="notebooklm-voice-local">
+                        ۲. وویس آماده NotebookLM ← ساخت JSON موشن‌گرافیک در چت جمینای ← رندر لوکال
                       </option>
                       <option value="local-json">
-                        چت جمینای + MCP (تولید JSON ← رندر لوکال)
+                        ۳. چت جمینای + MCP (تولید JSON ← رندر لوکال)
                       </option>
                       <option value="cloud-autonomous">
-                        Gemini Task / GPT & Codex (رندر کلاد ← دانلود مستقیم MP4)
+                        ۴. Gemini Task / GPT & Codex (رندر کلاد ← دانلود مستقیم MP4)
                       </option>
                     </select>
                   </div>
@@ -564,7 +567,7 @@ export const ContentPromptStudio: React.FC = () => {
                     </div>
                   </div>
 
-                  {selectedChapters.length > 1 && (
+                  {selectedChapters.length > 1 && agentMode !== 'notebooklm-voice-local' && (
                     <div className="cps-field">
                       <label>نحوه خروجی برای فصل‌های چندتایی</label>
                       <select
@@ -642,7 +645,16 @@ export const ContentPromptStudio: React.FC = () => {
                   }
                 />
 
-                {agentMode === 'self-voice-local' ? (
+                {agentMode === 'notebooklm-voice-local' ? (
+                  <div className="cps-muted">
+                    جریان کار NotebookLM: وویس را از ویدیوی خروجی با{' '}
+                    <code dir="ltr">python reels-engine/scripts/extract_audio.py video.mp4</code>{' '}
+                    جدا کنید ← فایل صوتی را همراه همین پرامپت در چت جمینای بفرستید ← فایل صوتی را در{' '}
+                    <code dir="ltr">workspace/{selectedBook || '<book>'}/content/media/</code>{' '}
+                    بگذارید ← <code>npm run transcribe</code> و{' '}
+                    <code>npm run render -- ... --no-enhance</code>.
+                  </div>
+                ) : agentMode === 'self-voice-local' ? (
                   <div className="cps-muted">
                     مسیر صدای خودتان: فایل صوتی را در{' '}
                     <code dir="ltr">workspace/{selectedBook || '<book>'}/content/media/</code>{' '}

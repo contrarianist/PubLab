@@ -1,4 +1,8 @@
-export type ContentAgentMode = 'self-voice-local' | 'local-json' | 'cloud-autonomous';
+export type ContentAgentMode =
+  | 'self-voice-local'
+  | 'notebooklm-voice-local'
+  | 'local-json'
+  | 'cloud-autonomous';
 export type ContentVisualMode = 'motion-graphics' | 'native-video' | 'editorial-svg';
 export type ContentTone = 'analytical' | 'contrarian' | 'storytelling';
 export type ContentBatchMode = 'combined' | 'per-chapter';
@@ -34,7 +38,7 @@ const VISUAL_INSTRUCTIONS_LOCAL: Record<ContentVisualMode, string> = {
 
 const VISUAL_INSTRUCTIONS_CLOUD: Record<ContentVisualMode, string> = {
   'motion-graphics':
-    'موشن‌گرافیک ادیتوریال، مینیمال و رنگی (الهام‌گرفته از ویدیوهای داده‌محور وایرا‌ل با نقاط/گریدهای متحرک، نمودارهای زنده و تایپوگرافی تمیز فارسی — بدون کادرهای شلوغ، بدون سیاه‌وسفید خشک و بدون عکس‌های کلیشه‌ای AI Slop).',
+    'موشن‌گرافیک ادیتوریال، مینیمال و رنگی (الهام‌گرفته از ویدیوهای داده‌محور وایرال با نقاط/گریدهای متحرک، نمودارهای زنده و تایپوگرافی تمیز فارسی — بدون کادرهای شلوغ، بدون سیاه‌وسفید خشک و بدون عکس‌های کلیشه‌ای AI Slop).',
   'native-video':
     'ترکیب موشن‌گرافیک ادیتوریال رنگی با کلیپ‌های ویدیویی کوتاه و باکیفیت (۹:۱۶، بدون متن اضافه داخل تصویر).',
   'editorial-svg':
@@ -60,6 +64,46 @@ export function buildContentProductionPrompt(opts: ContentPromptOptions): string
   const notesBlock = opts.extraNotes.trim()
     ? `\n### یادداشت و خواسته‌های اختصاصی کاربر\n${opts.extraNotes.trim()}\n`
     : '';
+
+  if (opts.agentMode === 'notebooklm-voice-local') {
+    return [
+      `لطفاً ابتدا فایل‌های زیر را در مخزن \`${opts.forkRepo}\` بخوان و طبق آن‌ها عمل کن:`,
+      `- \`AGENTS.md\` (بخش ۲ — حالت ۴: وویس آماده NotebookLM ← ساخت JSON موشن‌گرافیک ← رندر لوکال)`,
+      `- \`.agents/skills/persian-book-reels/SKILL.md\``,
+      `- \`docs/REEL_SCHEMA.md\``,
+      '',
+      `### پروژه، فصل‌ها و فایل صوتی پیوست‌شده (NotebookLM)`,
+      `- کتاب / پروژه: **${opts.bookTitle}** (\`workspace/${opts.bookSlug}/\`)`,
+      `- فایل‌های مرجع اجباری برای املای دقیق نام‌ها، نقل‌قول‌ها و اصطلاحات: \`workspace/${opts.bookSlug}/00-meta.md\` و (در صورت وجود) \`workspace/${opts.bookSlug}/glossary.md\``,
+      `- فصل‌های مرتبط با این وویس:`,
+      chapterLines,
+      `- **منبع اصلی صدا و سناریو:** فایل صوتی پیوست‌شده در همین چت که از خروجی **Google NotebookLM** استخراج شده است.`,
+      '',
+      `### مشخصات تبدیل وویس NotebookLM به JSON موشن‌گرافیک`,
+      `- به فایل صوتی پیوست‌شده با دقت کامل گوش بده؛ **سناریوی جدید نساز و متن گوینده را عوض نکن**.`,
+      `- فایل صوتی را بر اساس تغییر موضوع و ریتم طبیعی گفتار به \`hook\`، تعدادی \`scenes\` (به‌تناسب طول وویس، معمولاً ۴ تا ۸ سکانس) و \`outro\` تقسیم کن.`,
+      `- برای هر سکانس، فیلد \`durationSec\` را دقیقاً مطابق زمان‌بندی واقعی بخش متناظر در فایل صوتی تنظیم کن تا مجموع \`durationSec\` با طول کل وویس برابر باشد و تغییر موشن‌گرافیک‌ها کاملاً روی ضرب صدا بنشیند.`,
+      `- متن \`narration\` هر سکانس (و \`narration\` کل در سطح ریشه) را دقیقاً مطابق گفتار واقعی همان بخش در وویس پیوست‌شده با رسم‌الخط تمیز فارسی، نیم‌فاصله و وفاداری به \`glossary.md\` بنویس (تا زیرنویس وایرال کاملاً منطبق باشد).`,
+      `- سبک بصری و لحن تیترها (${TONE_LABELS[opts.tone]}): ${VISUAL_INSTRUCTIONS_LOCAL[opts.visualMode]}`,
+      `- ${captionLine}`,
+      `- یک کپشن جذاب اینستاگرامی همراه با هشتگ‌های مرتبط فارسی در فیلد \`caption\` بنویس.`,
+      notesBlock,
+      `### پروتکل تحویل و گیت`,
+      `- هیچ عکس AI یا وویس جدیدی در چت تولید نکن (صدای نهایی همین وویس پیوست‌شده NotebookLM است).`,
+      `- فایل JSON موشن‌گرافیک را در \`workspace/${opts.bookSlug}/content/<file>.json\` روی یک برنچ در فورک \`${opts.forkRepo}\` ثبت، به \`main\` فورک مرج کن و به \`${opts.upstreamRepo}:main\` Pull Request بزن.`,
+      `- در پایان این ۳ مورد را تمیز و آماده تحویل بده:`,
+      `  1. **لینک PR** و نام دقیق فایل صوتی که باید در \`workspace/${opts.bookSlug}/content/media/<file>.mp3\` بگذارم.`,
+      `  2. **کپشن نهایی اینستاگرام** همراه با هشتگ‌ها.`,
+      `  3. **دستورات رندر لوکال** (استخراج زیرنویس قابل ویرایش \`.srt\` + رندر نهایی MP4 با صدای NotebookLM):`,
+      `     \`git pull\``,
+      `     \`cd reels-engine && npm run transcribe -- ../workspace/${opts.bookSlug}/content/<file>.json\``,
+      `     \`npm run render -- ../workspace/${opts.bookSlug}/content/<file>.json --no-enhance\``,
+    ]
+      .filter((line) => line !== undefined)
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
 
   if (opts.agentMode === 'self-voice-local') {
     return [
@@ -149,7 +193,7 @@ export function buildContentProductionPrompt(opts: ContentPromptOptions): string
     `- سبک بصری: ${VISUAL_INSTRUCTIONS_CLOUD[opts.visualMode]} — دستت برای طراحی موشن‌گرافیک خلاقانه و استعاره‌های بصری روان کاملاً باز است.`,
     `- صدا و زیرنویس: از **بهترین قابلیت‌ها و موتورهای داخلی خودت** برای گویندگی طبیعی و پرحس فارسی، موسیقی پس‌زمینه ملایم، زیرنویس وایرال دقیق و رندر کم‌حجم باکیفیت (مناسب اینستاگرام) استفاده کن.`,
     `- ${captionLine}`,
-    `- رعایت کامل مناطق امن اینستاگرام (Safe Zones)، راست‌به‌چپ فارسی (RTL)، نیم‌فاصله و وفاداری کامل به \`glossary.md\`.`,
+    `- رعایت کامل مناطق امن اینستاگرام (Safe Zones)، راست‌به‌چپ فارسی (RTL)، نیم‌فاصله و وفاداری کامل به اصطلاحات \`glossary.md\`.`,
     notesBlock,
     `### پروتکل تحویل و گیت`,
     `- کل تولید و رندر ویدیو را **خودت در فضای ابری و خط فرمان** انجام بده؛ هیچ کار لوکالی روی سیستم من نگذار.`,
